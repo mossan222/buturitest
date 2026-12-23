@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>猿でもわかる 物理学II 後期テスト完全攻略</title>
+  <meta name="description" content="物理学II 後期（第6回〜第12回・全25問）をアニメーション図解・赤シート暗記・数字チェンジ実戦ドリルで完全攻略するテスト対策サイト" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Noto+Sans+JP:wght@400;500;700;900&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- スクロール読了バー -->
+  <div class="reading-progress" id="readingProgress" aria-hidden="true"></div>
+
+  <!-- コンパクト2段固定ヘッダー -->
+  <header class="top-header" id="topHeader">
+    <div class="header-row-1">
+      <div class="brand-area">
+        <span class="brand-monkey" aria-hidden="true">🐒</span>
+        <span class="brand-name">物理学II 攻略ノート</span>
+      </div>
+
+      <nav class="week-tabs" id="weekTabs" aria-label="演習回の選択"></nav>
+
+      <div class="header-tools">
+        <button type="button" class="tool-btn" id="redSheetBtn" aria-pressed="false" title="赤シートで空欄を隠して暗記テスト">
+          <span class="tool-emoji" aria-hidden="true">🟥</span>
+          <span>赤シート</span>
+        </button>
+        <button type="button" class="tool-btn" id="mapModalBtn" title="全25問の理解度一覧と苦手フィルタ">
+          <span class="tool-emoji" aria-hidden="true">📋</span>
+          <span>進捗・苦手</span>
+        </button>
+        <button type="button" class="tool-btn tool-btn-blue" id="cheatSheetBtn" title="公式と単位変換の早見表">
+          <span class="tool-emoji" aria-hidden="true">📚</span>
+          <span>公式帳</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="header-row-2">
+      <div class="problem-pills" id="problemPills" role="tablist" aria-label="問題の選択"></div>
+    </div>
+  </header>
+
+  <!-- 中央1カラム メインコンテナ（朝日新聞ABC予想特集風・最大幅780px） -->
+  <main class="page-container" id="mainContainer">
+    <!-- スリム導入＆ダッシュボードカード -->
+    <section class="intro-dashboard" id="introDashboard">
+      <div class="intro-top-line">
+        <div class="intro-title-group">
+          <span class="intro-badge">第6回〜第12回 ／ 全25問</span>
+          <h1 class="intro-title">猿でもわかる 物理学II テスト対策</h1>
+        </div>
+        <div class="intro-actions">
+          <button type="button" class="mini-cta-btn" id="reviewWeakBtn">😰 苦手・未攻略から復習</button>
+          <button type="button" class="mini-outline-btn" id="toggleTrapsBtn" aria-expanded="false">+ テストの3大ワナ</button>
+        </div>
+      </div>
+
+      <div class="intro-progress-wrap">
+        <div class="progress-track">
+          <div class="progress-seg seg-perfect" id="progPerfect" style="width:0%"></div>
+          <div class="progress-seg seg-soso" id="progSoso" style="width:0%"></div>
+          <div class="progress-seg seg-weak" id="progWeak" style="width:0%"></div>
+        </div>
+        <div class="progress-legend" id="progressLegend">
+          <span><strong id="cntPerfect">0</strong> 😎完璧</span>
+          <span><strong id="cntSoso">0</strong> 🤔もう少し</span>
+          <span><strong id="cntWeak">0</strong> 😰苦手</span>
+          <span><strong id="cntUnseen">25</strong> ○未学習</span>
+        </div>
+      </div>
+
+      <!-- テストの3大ワナ（折りたたみ式で画面を圧迫しない） -->
+      <div class="traps-drawer" id="trapsDrawer" hidden>
+        <div class="trap-mini">
+          <strong>① 枠ルールを絶対守る</strong>
+          <p><span class="mini-blank-formula">3mg</span> 太枠＝文字式 ／ <span class="mini-blank-value">3 [kg]</span> 二重枠＝数値＋単位</p>
+        </div>
+        <div class="trap-mini">
+          <strong>② 単位の罠を真っ先に潰す</strong>
+          <p>1 cm² = <strong>10⁻⁴ m²</strong>、μ = 10⁻⁶、m = 10⁻³、1.5分 = 90秒</p>
+        </div>
+        <div class="trap-mini">
+          <strong>③ 途中丸め禁止＆符号注意</strong>
+          <p>途中は丸める前の値で計算し最後に有効数字2桁。マイナス（E=−grad φ, V=−dΦ/dt）に注意。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 問題ヘッダー（章カラーの斜めスラント帯見出し） -->
+    <section class="problem-header-card" id="problemHeaderCard"></section>
+
+    <!-- 学習モード切替タブ -->
+    <div class="mode-switch-bar" role="tablist" aria-label="学習モード切替">
+      <button type="button" class="mode-tab active" id="modeExplainBtn" role="tab" aria-selected="true">
+        <span>📖</span>
+        <span>ステップ解説で学ぶ</span>
+      </button>
+      <button type="button" class="mode-tab" id="modeDrillBtn" role="tab" aria-selected="false">
+        <span>✏️</span>
+        <span>数字チェンジ実戦ドリル</span>
+      </button>
+    </div>
+
+    <!-- 解説モードビュー -->
+    <section id="explainView" class="explain-layout">
+      <!-- ライブ・アニメーションシアター（PCは左固定・スマホはデフォルト非固定＆折りたたみ可） -->
+      <div class="theater-shell" id="theaterShell">
+        <div class="theater-bar">
+          <div class="theater-title-wrap">
+            <span class="theater-live-dot" id="theaterLiveDot" aria-hidden="true"></span>
+            <span class="theater-scene-badge" id="theaterSceneBadge">SCENE 1/1</span>
+            <span class="theater-title" id="theaterTitle">アニメーション図解</span>
+          </div>
+          <div class="theater-controls">
+            <button type="button" class="theater-ctrl-btn" id="animPlayPauseBtn" title="アニメーションを再生・一時停止">⏸ 停止</button>
+            <button type="button" class="theater-ctrl-btn" id="theaterPinBtn" title="スクロール中に図解を画面上部へ固定">📌 固定</button>
+            <button type="button" class="theater-ctrl-btn" id="theaterCollapseBtn" title="図解を折りたたむ・表示する">− 隠す</button>
+          </div>
+        </div>
+        <div class="theater-viewport" id="visualViewport"></div>
+        <div class="theater-caption" id="theaterCaption"></div>
+      </div>
+
+      <!-- ゆったり ステップ解説カード -->
+      <div class="story-steps" id="storySteps"></div>
+    </section>
+
+    <!-- 実戦ドリル＆実験ラボ モードビュー -->
+    <section id="drillView" hidden></section>
+
+    <!-- 問題下部：3段階理解度スタンプ＆次問題ナビ -->
+    <section class="problem-footer-card" id="problemFooter"></section>
+  </main>
+
+  <!-- 進捗・苦手一覧モーダル -->
+  <div class="modal-backdrop" id="mapModal" role="dialog" aria-modal="true" aria-labelledby="mapModalTitle" hidden>
+    <div class="modal-panel">
+      <div class="modal-header">
+        <div>
+          <span class="modal-kicker">STUDY TRACKER</span>
+          <h2 id="mapModalTitle">全25問 進捗・苦手リスト</h2>
+        </div>
+        <button type="button" class="modal-close" id="closeMapModal" aria-label="閉じる">✕</button>
+      </div>
+      <div class="modal-filter-row" id="mapFilterRow">
+        <button type="button" class="filter-chip active" data-filter="all">すべて (25)</button>
+        <button type="button" class="filter-chip" data-filter="weak">😰 苦手だけ</button>
+        <button type="button" class="filter-chip" data-filter="soso">🤔 もう少し</button>
+        <button type="button" class="filter-chip" data-filter="unseen">○ 未学習だけ</button>
+        <button type="button" class="filter-chip" data-filter="perfect">😎 完璧</button>
+      </div>
+      <div class="modal-body-list" id="mapModalBody"></div>
+    </div>
+  </div>
+
+  <!-- 公式チートシートモーダル -->
+  <div class="modal-backdrop" id="cheatModal" role="dialog" aria-modal="true" aria-labelledby="cheatModalTitle" hidden>
+    <div class="modal-panel">
+      <div class="modal-header">
+        <div>
+          <span class="modal-kicker">FORMULA NOTE</span>
+          <h2 id="cheatModalTitle">公式＆単位変換チートシート</h2>
+        </div>
+        <button type="button" class="modal-close" id="closeCheatModal" aria-label="閉じる">✕</button>
+      </div>
+      <div class="modal-body-grid" id="cheatModalBody"></div>
+    </div>
+  </div>
+
+  <!-- テストのワナ深掘りモーダル（問題ごと） -->
+  <div class="modal-backdrop" id="trapModal" role="dialog" aria-modal="true" aria-labelledby="trapModalTitle" hidden>
+    <div class="modal-panel modal-panel-narrow">
+      <div class="modal-header">
+        <div>
+          <span class="modal-kicker">CHECK POINT</span>
+          <h2 id="trapModalTitle">この問題でやりがちなワナ</h2>
+        </div>
+        <button type="button" class="modal-close" id="closeTrapModal" aria-label="閉じる">✕</button>
+      </div>
+      <div class="modal-body-simple" id="trapModalBody"></div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <p>物理学II 後期 演習問題（第6回〜第12回・全25問） ／ 模範解答PDF基準・検算済み</p>
+  </footer>
+
+  <!-- トップに戻るボタン -->
+  <button type="button" class="back-to-top" id="backToTopBtn" aria-label="トップへ戻る">↑</button>
+
+  <script defer src="./data/week6_7.js"></script>
+  <script defer src="./data/week8_9.js"></script>
+  <script defer src="./data/week10_11.js"></script>
+  <script defer src="./data/week12.js"></script>
+  <script defer src="./visuals.js"></script>
+  <script defer src="./app.js"></script>
+</body>
+</html>
