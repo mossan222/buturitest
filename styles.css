@@ -84,7 +84,7 @@ body {
 }
 
 .header-row-1 {
-  max-width: 1080px;
+  max-width: 1380px;
   margin: 0 auto;
   padding: 6px 16px 4px;
   display: flex;
@@ -206,7 +206,7 @@ body {
 }
 
 .header-row-2 {
-  max-width: 1080px;
+  max-width: 1380px;
   margin: 0 auto;
   padding: 1px 16px 6px;
 }
@@ -252,10 +252,10 @@ body {
 }
 
 /* =========================================================
-   中央1カラム コンテナ（最大幅 780px）
+   中央1カラム コンテナ（最大幅 840px）
    ========================================================= */
 .page-container {
-  max-width: 780px;
+  max-width: 840px;
   margin: 0 auto;
   padding: 18px 16px 80px;
 }
@@ -610,6 +610,26 @@ body {
   display: none !important;
 }
 
+body.theater-expanded-open {
+  overflow: hidden;
+}
+
+.theater-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 955;
+  background: rgba(15, 23, 42, 0.65);
+  backdrop-filter: blur(4px);
+}
+
+.theater-backdrop[hidden] {
+  display: none;
+}
+
+.theater-slot {
+  min-width: 0;
+}
+
 .theater-shell {
   background: var(--surface);
   border: 2px solid var(--chapter-border);
@@ -620,24 +640,33 @@ body {
   transition: border-color 0.25s ease;
 }
 
-.theater-shell.is-pinned {
+.theater-shell.is-pinned:not(.is-expanded) {
   position: sticky;
   top: 84px;
   z-index: 250;
 }
 
-.theater-shell.is-pinned .theater-viewport {
-  min-height: 115px;
-  max-height: 138px;
-  padding: 6px 10px;
+.theater-shell.is-pinned:not(.is-expanded) .theater-viewport {
+  max-height: none;
+  padding: 8px 12px;
 }
 
-.theater-shell.is-pinned .theater-viewport svg,
-.theater-shell.is-pinned .theater-viewport canvas {
-  max-height: 124px;
+.theater-shell.is-pinned:not(.is-expanded) .theater-viewport svg,
+.theater-shell.is-pinned:not(.is-expanded) .theater-viewport .visual-svg {
+  width: 100%;
+  height: auto;
+  max-height: 260px;
 }
 
-.theater-shell.is-pinned .theater-caption {
+.theater-shell.is-pinned:not(.is-expanded) .theater-viewport canvas,
+.theater-shell.is-pinned:not(.is-expanded) .theater-viewport .visual-canvas {
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 260px;
+}
+
+.theater-shell.is-pinned:not(.is-expanded) .theater-caption {
   display: none;
 }
 
@@ -648,6 +677,56 @@ body {
 
 .theater-shell.is-collapsed .theater-bar {
   border-bottom: none;
+}
+
+.theater-shell.is-expanded {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(1160px, 95vw);
+  max-height: 92vh;
+  z-index: 960;
+  margin: 0;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-direction: column;
+}
+
+.theater-shell.is-expanded .theater-viewport {
+  flex: 1;
+  min-height: 0;
+  max-height: none;
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.theater-shell.is-expanded .theater-viewport .visual-svg,
+.theater-shell.is-expanded .theater-viewport svg {
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  max-height: calc(92vh - 130px);
+}
+
+.theater-shell.is-expanded .theater-viewport .visual-canvas,
+.theater-shell.is-expanded .theater-viewport canvas {
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: calc(92vh - 130px);
+}
+
+.theater-shell.is-expanded .theater-caption {
+  display: block;
+}
+
+.theater-shell.is-expanded #theaterPinBtn,
+.theater-shell.is-expanded #theaterCollapseBtn {
+  display: none;
 }
 
 .theater-bar {
@@ -727,18 +806,32 @@ body {
 
 .theater-viewport {
   background: #ffffff;
-  padding: 6px 8px;
+  padding: 12px 14px;
   display: block;
   overflow: hidden;
 }
 
+.visual-svg,
+.visual-canvas,
 .theater-viewport svg,
 .theater-viewport canvas {
   width: 100%;
   height: auto;
-  max-height: 225px;
   display: block;
   margin: 0 auto;
+}
+
+.visual-canvas {
+  aspect-ratio: 520 / 205;
+}
+
+.lab-visual-mount {
+  display: block;
+  margin-bottom: 14px;
+  background: #f8fafc;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
 }
 
 .theater-caption {
@@ -1759,7 +1852,7 @@ body {
    ========================================================= */
 @media (min-width: 1060px) {
   .page-container {
-    max-width: 1100px;
+    max-width: 1380px;
   }
 
   .intro-dashboard,
@@ -1767,32 +1860,39 @@ body {
   .mode-switch-bar,
   #drillView,
   .problem-footer-card {
-    max-width: 820px;
+    max-width: 960px;
     margin-inline: auto;
   }
 
   .explain-layout {
     display: grid;
-    grid-template-columns: 380px minmax(0, 1fr);
-    gap: 22px;
+    grid-template-columns: minmax(480px, 48%) minmax(0, 1fr);
+    gap: 24px;
     align-items: start;
   }
 
-  .explain-layout .theater-shell {
+  .explain-layout .theater-slot {
     position: sticky;
     top: 92px;
+  }
+
+  body.theater-expanded-open .explain-layout .theater-slot {
+    position: static;
+  }
+
+  .explain-layout .theater-shell {
     margin-bottom: 0;
   }
 
-  .explain-layout .theater-shell .theater-viewport {
-    min-height: 195px;
-    max-height: 245px;
-    padding: 8px 10px;
+  .explain-layout .theater-shell:not(.is-expanded) .theater-viewport {
+    min-height: 230px;
+    max-height: none;
+    padding: 12px 14px;
   }
 
-  .explain-layout .theater-shell .theater-viewport svg,
-  .explain-layout .theater-shell .theater-viewport canvas {
-    max-height: 220px;
+  .explain-layout .theater-shell:not(.is-expanded) .theater-viewport svg,
+  .explain-layout .theater-shell:not(.is-expanded) .theater-viewport canvas {
+    max-height: none;
     width: 100%;
     height: auto;
   }
@@ -1831,7 +1931,7 @@ body {
     padding: 2px 12px 8px;
   }
 
-  .theater-shell.is-pinned {
+  .theater-shell.is-pinned:not(.is-expanded) {
     position: sticky;
     top: 0;
     z-index: 350;
@@ -1842,17 +1942,25 @@ body {
     border-right: none;
   }
 
-  .theater-shell.is-pinned .theater-viewport {
+  .theater-shell.is-pinned:not(.is-expanded) .theater-viewport {
     min-height: 0;
     max-height: none;
-    padding: 4px 8px 6px;
+    padding: 8px 10px;
   }
 
-  .theater-shell.is-pinned .theater-viewport svg,
-  .theater-shell.is-pinned .theater-viewport canvas {
+  .theater-shell.is-pinned:not(.is-expanded) .theater-viewport svg,
+  .theater-shell.is-pinned:not(.is-expanded) .theater-viewport .visual-svg {
     width: 100%;
     height: auto;
-    max-height: 165px;
+    max-height: 260px;
+  }
+
+  .theater-shell.is-pinned:not(.is-expanded) .theater-viewport canvas,
+  .theater-shell.is-pinned:not(.is-expanded) .theater-viewport .visual-canvas {
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    max-height: 260px;
   }
 }
 
@@ -1872,6 +1980,23 @@ body {
     gap: 6px;
   }
 
+  .theater-shell:not(.is-expanded) .theater-bar {
+    flex-wrap: wrap;
+    row-gap: 6px;
+  }
+
+  .theater-shell:not(.is-expanded) .theater-title-wrap {
+    flex: 1 1 100%;
+    min-width: 0;
+  }
+
+  .theater-shell:not(.is-expanded) .theater-controls {
+    width: 100%;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+
   .theater-title {
     font-size: 0.78rem;
   }
@@ -1882,14 +2007,12 @@ body {
   }
 
   .theater-viewport {
-    padding: 4px 6px;
+    padding: 8px 10px;
   }
 
-  .theater-viewport svg,
-  .theater-viewport canvas {
-    width: 100%;
-    height: auto;
-    max-height: 195px;
+  .theater-shell.is-pinned:not(.is-expanded) .theater-viewport svg,
+  .theater-shell.is-pinned:not(.is-expanded) .theater-viewport canvas {
+    max-height: 220px;
   }
 
   .blanks-grid {

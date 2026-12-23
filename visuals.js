@@ -19,7 +19,7 @@
   }
 
   function svgWrap(inner, w = 520, h = 210) {
-    return `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;">
+    return `<svg class="visual-svg" viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
       <defs>
         <marker id="mRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#E63946"/></marker>
         <marker id="mBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/></marker>
@@ -29,6 +29,25 @@
       </defs>
       ${inner}
     </svg>`;
+  }
+
+  /**
+   * 論理座標 520×205 を維持したまま2倍解像度で描画する Canvas を生成する
+   * @param {HTMLElement} container
+   * @param {{ background?: string, border?: string, radius?: string }} [opts]
+   * @returns {CanvasRenderingContext2D}
+   */
+  function createHiResCanvas(container, opts = {}) {
+    const scale = 2;
+    const bg = opts.background || "#fff";
+    const border = opts.border !== undefined ? opts.border : "1px solid #e2e8f0";
+    const radius = opts.radius || "10px";
+    const borderStyle = border ? `border:${border};` : "";
+    container.innerHTML = `<canvas class="visual-canvas" width="${520 * scale}" height="${205 * scale}" style="border-radius:${radius};background:${bg};${borderStyle}"></canvas>`;
+    const canvas = container.querySelector("canvas");
+    const ctx = canvas.getContext("2d");
+    ctx.setTransform(scale, 0, 0, scale, 0, 0);
+    return ctx;
   }
 
   /**
@@ -431,9 +450,7 @@
   // ---- 11-1: Φ(t) スキャン連続アニメーション (Canvas/RAF) ----
   function mount11_1Canvas(container, ov) {
     stopAnimation();
-    container.innerHTML = `<canvas width="520" height="205" style="width:100%;height:auto;display:block;border-radius:10px;background:#fff;border:1px solid #e2e8f0;"></canvas>`;
-    const canvas = container.querySelector("canvas");
-    const ctx = canvas.getContext("2d");
+    const ctx = createHiResCanvas(container);
     const p = [0, ov.p1 ?? 2, ov.p2 ?? 6, ov.p3 ?? 6, ov.p4 ?? 0];
     const vs = [-(p[1] - p[0]) / 0.1, -(p[2] - p[1]) / 0.1, -(p[3] - p[2]) / 0.1, -(p[4] - p[3]) / 0.1];
     let t = 0;
@@ -509,9 +526,7 @@
   // ---- 11-3: sin / cos 90°ズレ連続アニメーション (Canvas/RAF) ----
   function mount11_3Canvas(container, ov) {
     stopAnimation();
-    container.innerHTML = `<canvas width="520" height="205" style="width:100%;height:auto;display:block;border-radius:10px;background:#fff;border:1px solid #e2e8f0;"></canvas>`;
-    const canvas = container.querySelector("canvas");
-    const ctx = canvas.getContext("2d");
+    const ctx = createHiResCanvas(container);
     const da = ov.da !== undefined ? ov.da : 1.0;
     const amp = 56 / Math.pow(1 + da * da, 1.5) * 1.8;
     let phase = 0;
@@ -555,9 +570,7 @@
   function mountHelixCanvas(container, ov) {
     stopAnimation();
     const omega = ov.omega || 1.5, vz = ov.vz || 1.0;
-    container.innerHTML = `<canvas width="520" height="205" style="width:100%;height:auto;display:block;background:#0F172A;border-radius:12px;"></canvas>`;
-    const canvas = container.querySelector("canvas");
-    const ctx = canvas.getContext("2d");
+    const ctx = createHiResCanvas(container, { background: "#0F172A", border: "", radius: "12px" });
     let t = 0;
     const project = (x, y, z) => [260 + x * 64 - y * 28, 182 - z * 18 + y * 14];
 
@@ -606,9 +619,7 @@
   function mount12_1Canvas(container, ov) {
     stopAnimation();
     const speed = ov.speed || 1.0;
-    container.innerHTML = `<canvas width="520" height="205" style="width:100%;height:auto;display:block;border-radius:10px;background:#fff;border:1px solid #e2e8f0;"></canvas>`;
-    const canvas = container.querySelector("canvas");
-    const ctx = canvas.getContext("2d");
+    const ctx = createHiResCanvas(container);
     let rad = 0;
 
     function frame() {
@@ -689,9 +700,7 @@
   function mount12_4Canvas(container, state, ov) {
     stopAnimation();
     const mode = ov.mode || (state.mode === "rc" ? "rc" : "lc");
-    container.innerHTML = `<canvas width="520" height="205" style="width:100%;height:auto;display:block;border-radius:10px;background:#fff;border:1px solid #e2e8f0;"></canvas>`;
-    const canvas = container.querySelector("canvas");
-    const ctx = canvas.getContext("2d");
+    const ctx = createHiResCanvas(container);
     let t = 0;
 
     function frame() {

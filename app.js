@@ -22,6 +22,7 @@
     paused: false,
     pinned: false,
     collapsed: false,
+    expanded: false,
     simValues: {},
     latestVisualOverrides: {},
     ratings: loadRatings(), // { [id]: "weak" | "soso" | "perfect" }
@@ -480,7 +481,7 @@
       const res = p.simulator.compute(state.simValues);
       state.latestVisualOverrides = res.visualOverrides || {};
       bodyHtml = `
-        <div id="labVisualMount" style="display:flex;justify-content:center;margin-bottom:12px;background:#f8fafc;padding:8px;border-radius:12px;border:1px solid #e2e8f0;"></div>
+        <div id="labVisualMount" class="lab-visual-mount"></div>
         <div class="sim-params">
           ${p.simulator.params
             .map((param) => {
@@ -583,9 +584,32 @@
     }
   }
 
+  /**
+   * アニメーションシアターの拡大モーダル表示状態を切り替える
+   * @param {boolean} expanded
+   */
+  function setTheaterExpanded(expanded) {
+    const shell = document.getElementById("theaterShell");
+    const backdrop = document.getElementById("theaterBackdrop");
+    const btn = document.getElementById("theaterExpandBtn");
+    if (expanded && state.collapsed) {
+      state.collapsed = false;
+      shell.classList.remove("is-collapsed");
+      document.getElementById("theaterCollapseBtn").textContent = "− 隠す";
+    }
+    state.expanded = expanded;
+    shell.classList.toggle("is-expanded", expanded);
+    backdrop.hidden = !expanded;
+    document.body.classList.toggle("theater-expanded-open", expanded);
+    btn.textContent = expanded ? "✕ 閉じる" : "⤢ 拡大";
+    btn.classList.toggle("active", expanded);
+    btn.setAttribute("aria-expanded", String(expanded));
+  }
+
   function setMode(mode) {
     state.mode = mode;
     const isExplain = mode === "explain";
+    if (!isExplain && state.expanded) setTheaterExpanded(false);
     document.getElementById("modeExplainBtn").classList.toggle("active", isExplain);
     document.getElementById("modeExplainBtn").setAttribute("aria-selected", String(isExplain));
     document.getElementById("modeDrillBtn").classList.toggle("active", !isExplain);
@@ -733,6 +757,14 @@
       document.getElementById("animPlayPauseBtn").textContent = state.paused ? "▶ 再生" : "⏸ 停止";
     });
 
+    document.getElementById("theaterExpandBtn").addEventListener("click", () => {
+      setTheaterExpanded(!state.expanded);
+    });
+
+    document.getElementById("theaterBackdrop").addEventListener("click", () => {
+      setTheaterExpanded(false);
+    });
+
     document.getElementById("theaterPinBtn").addEventListener("click", () => {
       state.pinned = !state.pinned;
       document.getElementById("theaterShell").classList.toggle("is-pinned", state.pinned);
@@ -786,7 +818,10 @@
       });
     });
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") document.querySelectorAll(".modal-backdrop").forEach((bd) => (bd.hidden = true));
+      if (e.key === "Escape") {
+        document.querySelectorAll(".modal-backdrop").forEach((bd) => (bd.hidden = true));
+        if (state.expanded) setTheaterExpanded(false);
+      }
     });
 
     document.getElementById("backToTopBtn").addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));

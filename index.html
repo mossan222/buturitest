@@ -114,21 +114,24 @@
     <!-- 解説モードビュー -->
     <section id="explainView" class="explain-layout">
       <!-- ライブ・アニメーションシアター（PCは左固定・スマホはデフォルト非固定＆折りたたみ可） -->
-      <div class="theater-shell" id="theaterShell">
-        <div class="theater-bar">
-          <div class="theater-title-wrap">
-            <span class="theater-live-dot" id="theaterLiveDot" aria-hidden="true"></span>
-            <span class="theater-scene-badge" id="theaterSceneBadge">SCENE 1/1</span>
-            <span class="theater-title" id="theaterTitle">アニメーション図解</span>
+      <div class="theater-slot" id="theaterSlot">
+        <div class="theater-shell" id="theaterShell">
+          <div class="theater-bar">
+            <div class="theater-title-wrap">
+              <span class="theater-live-dot" id="theaterLiveDot" aria-hidden="true"></span>
+              <span class="theater-scene-badge" id="theaterSceneBadge">SCENE 1/1</span>
+              <span class="theater-title" id="theaterTitle">アニメーション図解</span>
+            </div>
+            <div class="theater-controls">
+              <button type="button" class="theater-ctrl-btn" id="animPlayPauseBtn" title="アニメーションを再生・一時停止">⏸ 停止</button>
+              <button type="button" class="theater-ctrl-btn" id="theaterExpandBtn" aria-expanded="false" title="アニメーション図解を大きく拡大表示">⤢ 拡大</button>
+              <button type="button" class="theater-ctrl-btn" id="theaterPinBtn" title="スクロール中に図解を画面上部へ固定">📌 固定</button>
+              <button type="button" class="theater-ctrl-btn" id="theaterCollapseBtn" title="図解を折りたたむ・表示する">− 隠す</button>
+            </div>
           </div>
-          <div class="theater-controls">
-            <button type="button" class="theater-ctrl-btn" id="animPlayPauseBtn" title="アニメーションを再生・一時停止">⏸ 停止</button>
-            <button type="button" class="theater-ctrl-btn" id="theaterPinBtn" title="スクロール中に図解を画面上部へ固定">📌 固定</button>
-            <button type="button" class="theater-ctrl-btn" id="theaterCollapseBtn" title="図解を折りたたむ・表示する">− 隠す</button>
-          </div>
+          <div class="theater-viewport" id="visualViewport"></div>
+          <div class="theater-caption" id="theaterCaption"></div>
         </div>
-        <div class="theater-viewport" id="visualViewport"></div>
-        <div class="theater-caption" id="theaterCaption"></div>
       </div>
 
       <!-- ゆったり ステップ解説カード -->
@@ -194,6 +197,9 @@
   <footer class="site-footer">
     <p>物理学II 後期 演習問題（第6回〜第12回・全25問） ／ 模範解答PDF基準・検算済み</p>
   </footer>
+
+  <!-- 拡大シアター表示用バックドロップ -->
+  <div class="theater-backdrop" id="theaterBackdrop" hidden></div>
 
   <!-- トップに戻るボタン -->
   <button type="button" class="back-to-top" id="backToTopBtn" aria-label="トップへ戻る">↑</button>
