@@ -19,7 +19,7 @@
   }
 
   function svgWrap(inner, w = 520, h = 210) {
-    return `<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto;">
+    return `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;">
       <defs>
         <marker id="mRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#E63946"/></marker>
         <marker id="mBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/></marker>
@@ -29,6 +29,26 @@
       </defs>
       ${inner}
     </svg>`;
+  }
+
+  /**
+   * ctx.roundRect 非対応のモバイルブラウザでも動作する角丸矩形塗りつぶしヘルパー
+   */
+  function fillRoundRect(ctx, x, y, w, h, r) {
+    if (h <= 0 || w <= 0) return;
+    const rad = Math.min(r, w / 2, h / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + rad, y);
+    ctx.lineTo(x + w - rad, y);
+    ctx.quadraticCurveTo(x + w, y, x + w, y + rad);
+    ctx.lineTo(x + w, y + h - rad);
+    ctx.quadraticCurveTo(x + w, y + h, x + w - rad, y + h);
+    ctx.lineTo(x + rad, y + h);
+    ctx.quadraticCurveTo(x, y + h, x, y + h - rad);
+    ctx.lineTo(x, y + rad);
+    ctx.quadraticCurveTo(x, y, x + rad, y);
+    ctx.closePath();
+    ctx.fill();
   }
 
   // ---- 6-1: 2点電荷の電場（波紋＋矢印伸び＋合成ポップ） ----
@@ -411,7 +431,7 @@
   // ---- 11-1: Φ(t) スキャン連続アニメーション (Canvas/RAF) ----
   function mount11_1Canvas(container, ov) {
     stopAnimation();
-    container.innerHTML = `<canvas width="520" height="205" style="width:100%;max-width:520px;border-radius:10px;background:#fff;border:1px solid #e2e8f0;"></canvas>`;
+    container.innerHTML = `<canvas width="520" height="205" style="width:100%;height:auto;display:block;border-radius:10px;background:#fff;border:1px solid #e2e8f0;"></canvas>`;
     const canvas = container.querySelector("canvas");
     const ctx = canvas.getContext("2d");
     const p = [0, ov.p1 ?? 2, ov.p2 ?? 6, ov.p3 ?? 6, ov.p4 ?? 0];
@@ -450,7 +470,7 @@
 
       // 右側ライブ表示パネル
       ctx.fillStyle = "#0F172A";
-      ctx.beginPath(); ctx.roundRect(382, 26, 122, 150, 12); ctx.fill();
+      fillRoundRect(ctx, 382, 26, 122, 150, 12);
       ctx.fillStyle = "#94A3B8"; ctx.font = "bold 11px JetBrains Mono"; ctx.textAlign = "center";
       ctx.fillText(`区間 ${["A", "B", "C", "D"][sec]}`, 443, 58);
       ctx.fillStyle = vs[sec] > 0 ? "#34D399" : vs[sec] < 0 ? "#FB7185" : "#E2E8F0";
@@ -489,7 +509,7 @@
   // ---- 11-3: sin / cos 90°ズレ連続アニメーション (Canvas/RAF) ----
   function mount11_3Canvas(container, ov) {
     stopAnimation();
-    container.innerHTML = `<canvas width="520" height="205" style="width:100%;max-width:520px;border-radius:10px;background:#fff;border:1px solid #e2e8f0;"></canvas>`;
+    container.innerHTML = `<canvas width="520" height="205" style="width:100%;height:auto;display:block;border-radius:10px;background:#fff;border:1px solid #e2e8f0;"></canvas>`;
     const canvas = container.querySelector("canvas");
     const ctx = canvas.getContext("2d");
     const da = ov.da !== undefined ? ov.da : 1.0;
@@ -535,7 +555,7 @@
   function mountHelixCanvas(container, ov) {
     stopAnimation();
     const omega = ov.omega || 1.5, vz = ov.vz || 1.0;
-    container.innerHTML = `<canvas width="520" height="205" style="width:100%;max-width:520px;background:#0F172A;border-radius:12px;"></canvas>`;
+    container.innerHTML = `<canvas width="520" height="205" style="width:100%;height:auto;display:block;background:#0F172A;border-radius:12px;"></canvas>`;
     const canvas = container.querySelector("canvas");
     const ctx = canvas.getContext("2d");
     let t = 0;
@@ -586,7 +606,7 @@
   function mount12_1Canvas(container, ov) {
     stopAnimation();
     const speed = ov.speed || 1.0;
-    container.innerHTML = `<canvas width="520" height="205" style="width:100%;max-width:520px;border-radius:10px;background:#fff;border:1px solid #e2e8f0;"></canvas>`;
+    container.innerHTML = `<canvas width="520" height="205" style="width:100%;height:auto;display:block;border-radius:10px;background:#fff;border:1px solid #e2e8f0;"></canvas>`;
     const canvas = container.querySelector("canvas");
     const ctx = canvas.getContext("2d");
     let rad = 0;
@@ -669,7 +689,7 @@
   function mount12_4Canvas(container, state, ov) {
     stopAnimation();
     const mode = ov.mode || (state.mode === "rc" ? "rc" : "lc");
-    container.innerHTML = `<canvas width="520" height="205" style="width:100%;max-width:520px;border-radius:10px;background:#fff;border:1px solid #e2e8f0;"></canvas>`;
+    container.innerHTML = `<canvas width="520" height="205" style="width:100%;height:auto;display:block;border-radius:10px;background:#fff;border:1px solid #e2e8f0;"></canvas>`;
     const canvas = container.querySelector("canvas");
     const ctx = canvas.getContext("2d");
     let t = 0;
@@ -700,11 +720,11 @@
         ctx.fillText("LC振動：cos²(ωt) + sin²(ωt) = 1（永久シーソー）", 260, 24);
         // 棒グラフ
         ctx.fillStyle = "#E63946";
-        ctx.beginPath(); ctx.roundRect(92, 168 - uc * 122, 86, uc * 122, 8); ctx.fill();
+        fillRoundRect(ctx, 92, 168 - uc * 122, 86, uc * 122, 8);
         ctx.fillStyle = "#2563EB";
-        ctx.beginPath(); ctx.roundRect(217, 168 - ul * 122, 86, ul * 122, 8); ctx.fill();
+        fillRoundRect(ctx, 217, 168 - ul * 122, 86, ul * 122, 8);
         ctx.fillStyle = "#059669";
-        ctx.beginPath(); ctx.roundRect(342, 46, 86, 122, 8); ctx.fill();
+        fillRoundRect(ctx, 342, 46, 86, 122, 8);
         ctx.strokeStyle = "#059669"; ctx.setLineDash([6, 4]); ctx.lineWidth = 2;
         ctx.beginPath(); ctx.moveTo(60, 46); ctx.lineTo(460, 46); ctx.stroke(); ctx.setLineDash([]);
         ctx.font = "bold 12px JetBrains Mono";

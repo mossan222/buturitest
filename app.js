@@ -660,7 +660,8 @@
     if (shouldScroll) {
       const target = document.getElementById("problemHeaderCard");
       if (target) {
-        const y = target.getBoundingClientRect().top + window.scrollY - 92;
+        const offset = window.innerWidth < 1060 ? 8 : 92;
+        const y = target.getBoundingClientRect().top + window.scrollY - offset;
         window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
       }
     }
@@ -806,6 +807,11 @@
 
   document.addEventListener("DOMContentLoaded", () => {
     bindEvents();
+    if (window.innerWidth < 1060) {
+      state.pinned = true;
+      document.getElementById("theaterShell").classList.add("is-pinned");
+      document.getElementById("theaterPinBtn").classList.add("active");
+    }
     updateProgressUI();
     selectProblem("6-1", false);
     waitForKatex();

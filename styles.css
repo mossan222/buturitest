@@ -727,20 +727,18 @@ body {
 
 .theater-viewport {
   background: #ffffff;
-  padding: 8px 12px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  min-height: 195px;
-  max-height: 235px;
+  padding: 6px 8px;
+  display: block;
+  overflow: hidden;
 }
 
 .theater-viewport svg,
 .theater-viewport canvas {
-  max-height: 215px;
-  width: auto;
-  max-width: 100%;
+  width: 100%;
+  height: auto;
+  max-height: 225px;
   display: block;
+  margin: 0 auto;
 }
 
 .theater-caption {
@@ -1808,6 +1806,56 @@ body {
   }
 }
 
+@media (max-width: 1059px) {
+  .top-header {
+    position: static;
+  }
+
+  .header-row-1 {
+    flex-wrap: wrap;
+    gap: 6px 8px;
+    padding: 8px 12px 4px;
+  }
+
+  .week-tabs {
+    order: 3;
+    flex: 1 0 100%;
+    padding-bottom: 2px;
+  }
+
+  .header-tools {
+    margin-left: auto;
+  }
+
+  .header-row-2 {
+    padding: 2px 12px 8px;
+  }
+
+  .theater-shell.is-pinned {
+    position: sticky;
+    top: 0;
+    z-index: 350;
+    border-radius: 0 0 16px 16px;
+    margin-inline: -16px;
+    border-top: none;
+    border-left: none;
+    border-right: none;
+  }
+
+  .theater-shell.is-pinned .theater-viewport {
+    min-height: 0;
+    max-height: none;
+    padding: 4px 8px 6px;
+  }
+
+  .theater-shell.is-pinned .theater-viewport svg,
+  .theater-shell.is-pinned .theater-viewport canvas {
+    width: 100%;
+    height: auto;
+    max-height: 165px;
+  }
+}
+
 @media (max-width: 720px) {
   .brand-name {
     display: none;
@@ -1819,18 +1867,29 @@ body {
     grid-template-columns: 1fr;
   }
 
-  .theater-shell.is-pinned {
-    top: 78px;
+  .theater-bar {
+    padding: 6px 10px;
+    gap: 6px;
+  }
+
+  .theater-title {
+    font-size: 0.78rem;
+  }
+
+  .theater-ctrl-btn {
+    padding: 3px 8px;
+    font-size: 0.7rem;
   }
 
   .theater-viewport {
-    min-height: 150px;
-    max-height: 185px;
+    padding: 4px 6px;
   }
 
   .theater-viewport svg,
   .theater-viewport canvas {
-    max-height: 168px;
+    width: 100%;
+    height: auto;
+    max-height: 195px;
   }
 
   .blanks-grid {
